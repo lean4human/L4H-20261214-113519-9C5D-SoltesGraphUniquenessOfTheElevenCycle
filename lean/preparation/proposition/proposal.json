@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "only known",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), hasSoltesProperty G →\n    Nonempty (G ≃g cycleGraph 11)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5bfe4f694a983ba13dfd065ef914e9b125ba3f27",
+  "reading": {
+    "en": {
+      "contribution": "This is the remaining classification question with the known example fixed.",
+      "credit": "Ľubomír Šoltés posed the problem and supplied the eleven-cycle example in 1991. Andrey A. Dobrynin records both in the selected edition.",
+      "motivation": "This is the remaining classification question with the known example fixed.",
+      "statement": "Is every finite connected simple graph whose Wiener index is preserved after deleting each single vertex isomorphic to the cycle on eleven vertices? Every such deletion must leave a connected graph.",
+      "title": "Can only the eleven-cycle preserve the Wiener index at every vertex"
+    },
+    "zh": {
+      "contribution": "这条题给定已知例子，并问是否还有其他同构类。",
+      "credit": "Ľubomír Šoltés 于一九九一年提出原问题并给出十一顶点圈。Andrey A. Dobrynin 在本版记载了原问题和该例。",
+      "motivation": "这条题给定已知例子，并问是否还有其他同构类。",
+      "statement": "如果一个有限连通简单图在删除任意一个顶点后仍连通，且维纳指数保持不变，那么它是否必定同构于十一顶点圈？",
+      "title": "只有十一顶点圈在删除任意顶点后维纳指数不变吗"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-113519-9C5D-SoltesGraphUniquenessOfTheElevenCycle",
+  "review_scope": {
+    "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+    "correspondence": {
+      "conclusion": "Is every finite connected simple graph whose Wiener index is preserved after deleting each single vertex isomorphic to the cycle on eleven vertices? Every such deletion must leave a connected graph.",
+      "correspondence": "This is the remaining classification question with the known example fixed.",
+      "definitions": "Graph distance uses the shortest walk length. The symmetric ordered-pair sum is twice the Wiener index. Finite vertex labels specify the graph or induced subgraph in the claim.",
+      "hypotheses": "All graphs are finite, simple and undirected. A deletion gives the induced graph on the remaining vertices. Distances are taken within the stated connected graph.",
+      "reviewer": "site-review-igB8RpRL_9s7XPmrfNiAyUObUp53c7d5DvoMBzEKM48",
+      "scope": "Page 1, Section 1, Šoltés uniqueness question",
+      "source_statement": "only known"
+    },
+    "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+    "domains": "Finite simple graphs and integer or natural-number parameters.",
+    "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+    "preparer": "site-publication-5bfe4f694a983ba13dfd065ef914e9b125ba3f27",
+    "reviewer": "site-review-igB8RpRL_9s7XPmrfNiAyUObUp53c7d5DvoMBzEKM48",
+    "source_sha256": "914106023af0e196da6c07249918fc34405763e76c6a3726768897e04d0b0e74",
+    "target_digest": "4fb93741f4942b496edc794273ecb465c0a04e478ed6fe5c7d1ca7d65865d6c1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ľubomír Šoltés"
+    ],
+    "locator": "Page 1, Section 1, Šoltés uniqueness question",
+    "path": "README.md",
+    "prior_credit": "Ľubomír Šoltés posed the problem and supplied the eleven-cycle example in 1991. Andrey A. Dobrynin records both in the selected edition.",
+    "revision": "5bfe4f694a983ba13dfd065ef914e9b125ba3f27",
+    "sha256": "914106023af0e196da6c07249918fc34405763e76c6a3726768897e04d0b0e74"
+  },
+  "source_digest": "914106023af0e196da6c07249918fc34405763e76c6a3726768897e04d0b0e74",
+  "sources": {
+    "README.md": {
+      "sha256": "914106023af0e196da6c07249918fc34405763e76c6a3726768897e04d0b0e74"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped Sym2\n\ndef deleteVertices {n : ℕ} (G : SimpleGraph (Fin n)) (removed : Finset (Fin n)) :\n    SimpleGraph {v : Fin n // v ∉ removed} :=\n  G.induce {v | v ∉ removed}\n\nnoncomputable def doubledWiener {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  ∑ v : V, ∑ w : V, G.dist v w\n\ndef hasSoltesProperty {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  G.Connected ∧ ∀ x : Fin n,\n    (deleteVertices G {x}).Connected ∧ doubledWiener (deleteVertices G {x}) = doubledWiener G\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), hasSoltesProperty G →\n    Nonempty (G ≃g cycleGraph 11)\n",
+    "state": "preparing",
+    "target_digest": "4fb93741f4942b496edc794273ecb465c0a04e478ed6fe5c7d1ca7d65865d6c1"
+  },
+  "target_id": "proposition"
+}

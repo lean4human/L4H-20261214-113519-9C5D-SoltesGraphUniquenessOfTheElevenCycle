@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "单顶点图删去唯一顶点后为空图，不满足连通；两顶点图的距离和由二变零",
+      "clause": "source-claim",
+      "conclusion": "断言原图与十一圈同构，保留唯一性方向",
+      "definitions": "图用 Fin n 表示，诱导到删除集合的补集，双倍距离和消除无序对重复",
+      "dependencies": "用 Mathlib 的简单图、测地距离、诱导和图同构表达",
+      "hypotheses": "原图与所有单顶点删除后的图均连通，距离只在该语义下使用",
+      "nonvacuity": "十一圈与十顶点路径的指数均为一百六十五，确保源问题有非空实例",
+      "quantifiers": "量化任意阶数的有限简单图并要求每个顶点删除均满足定义",
+      "scope_and_credit": "第一页明确给出十一圈为唯一已知实例，问题归于 Šoltés，目标遍及所有有限简单图",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "69decfbae4bcd9642ff78948af5b3135287e122245d2e92cb8ed2c7e185ea4f4",
+  "repository": "lean4human/L4H-20261214-113519-9C5D-SoltesGraphUniquenessOfTheElevenCycle",
+  "reviewer_operation": "site-review-igB8RpRL_9s7XPmrfNiAyUObUp53c7d5DvoMBzEKM48",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "量化任意阶数的有限简单图并要求每个顶点删除均满足定义。图用 Fin n 表示，诱导到删除集合的补集，双倍距离和消除无序对重复。原图与所有单顶点删除后的图均连通，距离只在该语义下使用。断言原图与十一圈同构，保留唯一性方向。单顶点图删去唯一顶点后为空图，不满足连通；两顶点图的距离和由二变零。十一圈与十顶点路径的指数均为一百六十五，确保源问题有非空实例。用 Mathlib 的简单图、测地距离、诱导和图同构表达。第一页明确给出十一圈为唯一已知实例，问题归于 Šoltés，目标遍及所有有限简单图",
+  "source_digest": "914106023af0e196da6c07249918fc34405763e76c6a3726768897e04d0b0e74",
+  "target_id": "proposition"
+}
