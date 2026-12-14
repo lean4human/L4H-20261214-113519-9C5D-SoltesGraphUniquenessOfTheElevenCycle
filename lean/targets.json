@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4fb93741f4942b496edc794273ecb465c0a04e478ed6fe5c7d1ca7d65865d6c1",
-      "source": {
-        "revision": "5bfe4f694a983ba13dfd065ef914e9b125ba3f27",
-        "path": "README.md",
-        "sha256": "914106023af0e196da6c07249918fc34405763e76c6a3726768897e04d0b0e74",
-        "authors": [
-          "Ľubomír Šoltés"
-        ],
-        "locator": "Page 1, Section 1, Šoltés uniqueness question",
-        "prior_credit": "Ľubomír Šoltés posed the problem and supplied the eleven-cycle example in 1991. Andrey A. Dobrynin records both in the selected edition."
-      },
       "reading": {
         "en": {
           "statement": "Is every finite connected simple graph whose Wiener index is preserved after deleting each single vertex isomorphic to the cycle on eleven vertices? Every such deletion must leave a connected graph.",
@@ -35,7 +23,43 @@
           "title": "只有十一顶点圈在删除任意顶点后维纳指数不变吗",
           "value": "这条题给定已知例子，并问是否还有其他同构类。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+        "correspondence": {
+          "conclusion": "Is every finite connected simple graph whose Wiener index is preserved after deleting each single vertex isomorphic to the cycle on eleven vertices? Every such deletion must leave a connected graph.",
+          "correspondence": "This is the remaining classification question with the known example fixed.",
+          "definitions": "Graph distance uses the shortest walk length. The symmetric ordered-pair sum is twice the Wiener index. Finite vertex labels specify the graph or induced subgraph in the claim.",
+          "hypotheses": "All graphs are finite, simple and undirected. A deletion gives the induced graph on the remaining vertices. Distances are taken within the stated connected graph.",
+          "reviewer": "site-review-igB8RpRL_9s7XPmrfNiAyUObUp53c7d5DvoMBzEKM48",
+          "scope": "Page 1, Section 1, Šoltés uniqueness question",
+          "source_statement": "only known"
+        },
+        "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+        "domains": "Finite simple graphs and integer or natural-number parameters.",
+        "evidence": {
+          "audit_sha256": "89f560e49a17b3131fbba84e4ee492ee6a85da09fe61098724f01dd635715954",
+          "owner_pull_request": 1,
+          "proposal_sha256": "69decfbae4bcd9642ff78948af5b3135287e122245d2e92cb8ed2c7e185ea4f4"
+        },
+        "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+        "preparer": "site-publication-5bfe4f694a983ba13dfd065ef914e9b125ba3f27",
+        "reviewer": "site-review-igB8RpRL_9s7XPmrfNiAyUObUp53c7d5DvoMBzEKM48",
+        "source_sha256": "914106023af0e196da6c07249918fc34405763e76c6a3726768897e04d0b0e74",
+        "target_digest": "4fb93741f4942b496edc794273ecb465c0a04e478ed6fe5c7d1ca7d65865d6c1"
+      },
+      "source": {
+        "authors": [
+          "Ľubomír Šoltés"
+        ],
+        "locator": "Page 1, Section 1, Šoltés uniqueness question",
+        "path": "README.md",
+        "prior_credit": "Ľubomír Šoltés posed the problem and supplied the eleven-cycle example in 1991. Andrey A. Dobrynin records both in the selected edition.",
+        "revision": "5bfe4f694a983ba13dfd065ef914e9b125ba3f27",
+        "sha256": "914106023af0e196da6c07249918fc34405763e76c6a3726768897e04d0b0e74"
+      },
+      "state": "ready",
+      "target_digest": "4fb93741f4942b496edc794273ecb465c0a04e478ed6fe5c7d1ca7d65865d6c1"
     }
   }
 }
